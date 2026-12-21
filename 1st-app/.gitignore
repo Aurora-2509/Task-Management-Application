@@ -1,0 +1,203 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+../.gitconfig
+        ../.ipynb_checkpoints/
+        ../.ipython/
+        ../.junie/
+        ../.jupyter/
+        ../.lesshst
+        ../.local/
+        ../.matplotlib/
+        ../.npm/
+        ../.nuuid.ini
+        ../.ssh/
+        ../.viminfo
+        ../.vscode-shared/
+        ../.vscode/
+        ../.zprofile
+        ../.zsh_history
+        ../.zsh_sessions/
+        ../Applications/
+        ../CS2123-reusecode/
+        ../Desktop/
+        ../Documents/
+        ../Downloads/.DS_Store
+        ../Downloads/.localized
+        ../Downloads/0001019956__GD_SOF__Thi Nhu Binh-Nguyen_7_30_2026, 12_29 PM.pdf
+        ../Downloads/5.2 - Andrew Jackson, Slavery and the Civil War.pptx
+        ../Downloads/AcroRdrSCADC2500121223_MUI.dmg
+        ../Downloads/Antigravity IDE.dmg
+        ../Downloads/Antigravity.dmg
+        ../Downloads/Assignment03-Recursion/
+        ../Downloads/Assignment2-StacksAndQueues/
+        ../Downloads/Assignment4-Trees/
+        ../Downloads/Assignment5-GraphAlgorithms.zip
+        ../Downloads/Assignment5-GraphAlgorithms/
+        ../Downloads/CRLA Cert.pdf
+        ../Downloads/CS2123-Fall2026-Finalv3-001.pdf
+        ../Downloads/Case_Study.pptx
+        ../Downloads/ChatGPT.dmg
+        ../Downloads/ClassSchedSpring2027.pdf
+        ../Downloads/Claude.dmg
+        ../Downloads/Cursor-darwin-arm64.dmg
+        ../Downloads/Day_1_v3.pdf
+        ../Downloads/Design log 4 (1).pdf
+        ../Downloads/DriverIntroToJava.java
+        ../Downloads/Employer Information.xlsx
+        ../Downloads/ExtraPractice-AVLTrees.pdf
+        ../Downloads/ExtraPractice-BishopPaths.zip
+        ../Downloads/ExtraPractice-CodingGraphs.zip
+        ../Downloads/ExtraPractice-PostfixAndInfix.pdf
+        ../Downloads/GitHubDesktop-arm64.zip
+        ../Downloads/HC assignments/
+        ../Downloads/I-94_I-95 Official Website - Get Most Recent Response.pdf
+        ../Downloads/IMG_0168.JPEG
+        ../Downloads/IMG_1385.JPEG
+        ../Downloads/IMG_2067.JPG
+        ../Downloads/IMG_2332.jpg
+        ../Downloads/IMG_2332.png
+        ../Downloads/Immigration docs/
+        ../Downloads/Monday decisions.pdf
+        ../Downloads/Monday discussions.pdf
+        ../Downloads/Monday's worksheet.pdf
+        ../Downloads/Nissenbaum's Test.pdf
+        ../Downloads/NoxInstaller_3.8.5.7_en.dmg
+        ../Downloads/Oldhw/
+        ../Downloads/Peer_Audit_Form.pdf
+        ../Downloads/Personal statement.pdf
+        ../Downloads/Personal_Statement.pdf
+        ../Downloads/Petition-Core-Univ (Updated).pdf
+        ../Downloads/Petition-Core-Univ.pdf
+        ../Downloads/Petition-Maj-Min-SWK (Updated) (1).pdf
+        ../Downloads/Petition-Maj-Min-SWK (Updated) (2).pdf
+        ../Downloads/Petition-Maj-Min-SWK (Updated) (3).pdf
+        ../Downloads/Petition-Maj-Min-SWK (Updated).pdf
+        ../Downloads/Petition-Maj-Min-SWK-CS 2113.pdf
+        ../Downloads/Petition-Maj-Min-SWK-CS1083.pdf
+        ../Downloads/Petition-Maj-Min-SWK-CS2123.pdf
+        ../Downloads/Photo Guidelines.pdf
+        ../Downloads/Primo_BibTeX_Export.bib
+        ../Downloads/Print On Demand Statement.pdf
+        ../Downloads/Project1-PriorityQueues/
+        ../Downloads/Project2-TrafficSimulation.zip
+        ../Downloads/Project2-TrafficSimulation/
+        ../Downloads/Quiz2-Runtime(1).doc
+        ../Downloads/Quiz3-RecursivePaintRoom-Code/
+        ../Downloads/Quiz4-StacksQueuesAndPriorityQueues.pdf
+        ../Downloads/Quiz5-TreeAlgorithms (1).pdf
+        ../Downloads/Quiz5-TreeAlgorithms.pdf
+        ../Downloads/Quiz7-TrafficLights.pdf
+        ../Downloads/Resume.pdf
+        ../Downloads/Resume_Binh_Nguyen_ETS_CSA.pdf
+        ../Downloads/Resume_Binh_Nguyen_Software_Engineer_2026-09 (1).pdf
+        ../Downloads/Resume_Binh_Nguyen_Software_Engineer_2026-09.docx
+        ../Downloads/Resume_Binh_Nguyen_Software_Engineer_2026-09.pdf
+        ../Downloads/Runtime.pdf
+        ../Downloads/Salaries.csv
+        ../Downloads/Schedule.pdf
+        ../Downloads/ScheduleFall2026.pdf
+        ../Downloads/ScheduleSpring2027.pdf
+        ../Downloads/Self-app (1).fig
+        ../Downloads/Self-app (2) (1).fig
+        ../Downloads/Self-app (2).fig
+        ../Downloads/Self-app (3).fig
+        ../Downloads/Self-app (4).fig
+        ../Downloads/Self-app (5).fig
+        ../Downloads/Self-app.fig
+        ../Downloads/Self-app.pdf
+        ../Downloads/Self-app.zip
+        ../Downloads/Spring POI 2027.pdf
+        ../Downloads/Student Handbook 5.0 (1).pdf
+        ../Downloads/Student Handbook 5.0.pdf
+        ../Downloads/Studio_Worksheet_Attachment_Audit_TakeHome.pdf
+        ../Downloads/Studio_Worksheet_Fixing_One_Problem_TakeHome.pdf
+        ../Downloads/Studio_Worksheet_Mechanism_SelfClassification.docx
+        ../Downloads/Studio_Worksheet_PressureTest_v1 (1).docx
+        ../Downloads/Studio_Worksheet_PressureTest_v1.docx
+        ../Downloads/Studio_Worksheet_PressureTest_v1.pdf
+        ../Downloads/Studio_Worksheet_Privacy_Audit.docx
+        ../Downloads/Studio_Worksheet_Privacy_Audit.pdf
+        ../Downloads/Thank You Guidelines.pdf
+        ../Downloads/Thank You Letter.pdf
+        ../Downloads/Tickets/
+        ../Downloads/Transcript.pdf
+        ../Downloads/Updated wireframe + rationale v.2.docx
+        ../Downloads/Updated wireframe + rationale v.2.pdf
+        ../Downloads/Updated wireframe + rationale.pdf
+        ../Downloads/VSCode-darwin-arm64.dmg
+        ../Downloads/Wireframes + rationale.pdf
+        ../Downloads/Your Shorelight receipt [#1423-7807].eml
+        ../Downloads/_OceanofPDF.com_Psychology_14th_ed_-_Myers.pdf
+        ../Downloads/_OceanofPDF.com_Psychology_14th_ed_-_Myers/
+        ../Downloads/_Payment Receipt_157642.pdf
+        ../Downloads/_tmp__lease_documents_20260803120847.pdf
+        ../Downloads/_tmp__lease_documents_20260806023709.pdf
+        ../Downloads/_tmp__lease_documents_20260812054311.pdf
+        ../Downloads/annotated-Updated wireframe + rationale v.2.pdf
+        ../Downloads/annotated-Wireframes%20%2B%20rationale.pdf
+        ../Downloads/application_document_20519175_20260722120706.pdf
+        ../Downloads/application_document_353203_20260807020014.pdf
+        ../Downloads/artcraft-launcher-0.3.2-macos-universal.dmg
+        ../Downloads/binh-nguyen.jpg
+        ../Downloads/code 2/
+        ../Downloads/code/
+        ../Downloads/googlechrome.dmg
+        ../Downloads/idea-2025.3.3-aarch64.dmg
+        ../Downloads/mirror-tryon.html
+        ../Downloads/presentation demo dc.mp4
+        ../Downloads/progress_download (1).pdf
+        ../Downloads/progress_download.pdf
+        ../Downloads/pycharm-2025.3.3-aarch64.dmg
+        ../Downloads/result.pdf
+        ../Downloads/revision memo.pdf
+        ../Downloads/stickies_setup_10_2a.exe
+        ../Downloads/threadmatch/
+        ../Downloads/transfer.docx
+        ../Downloads/~$ansfer.docx
+        ../Downloads/~$udio_Worksheet_Mechanism_SelfClassification.docx
+        ../Downloads/~$udio_Worksheet_PressureTest_v1.docx
+        ../Hackathon-2026-2/
+        ../Hackathon/
+        ../IdeaProjects/
+        ../Library/
+        ../Module.ipynb
+        ../Movies/
+        ../Music/
+        ../OneDrive - Highline College
+        ../Pictures/
+        ../Public/
+        ../PyCharmMiscProject/
+        ../PycharmProjects/
+        ../REA/
+        ../RPGProject/
+        ../Untitled.ipynb
+        ../agy-cli-projects/
+        ../agy2-projects/
+        ../antigravity-skills/
+        ../git-practice/
+        ../hello.md
+        ../newfile.js
+        ../web.html
