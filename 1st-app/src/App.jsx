@@ -1,12 +1,13 @@
 import { useState } from "react";
+import ".//App.css"
 
 export default function App() {
   const [balance, setBalance] = useState(0);
 
   const [selectedTask, setSelectedTask] = useState(null);
 
-  function earnTokens(amount) {
-    setBalance(previousBalance => previousBalance + amount);
+  function earnTokens(token) {
+    setBalance(Balance => Balance + token);
   }
 
   return (
@@ -16,6 +17,7 @@ export default function App() {
 
       <p>Token Balance: {balance}</p>
 
+      <div>
       <section className = "Tasks">
         <h3>Tasks</h3>
 
@@ -54,6 +56,7 @@ export default function App() {
           <p>Select a task to see its details.</p>
         )}
       </section>
+      </div>
     </main>
   );
 }
@@ -72,17 +75,23 @@ function Task({ title, description, token, onClaim, onSelect }) {
   }
 
   return (
-    <article>
-      <button onClick={handleDetails}>{title}</button>
+    <article className = "task-row">
+      <button 
+      className="task-title"
+      type="button"
+      onClick={handleDetails}>{title}</button>
 
-      <p>Token: {token}</p>
+      <div className="task-actions">
+      <span>Token: {token}</span>
 
       <button
+      type="button"
       disabled = {claimed}
       onClick = {handleClaim}
       >
         {claimed ? "Claimed" : "Claim"}
       </button>
+      </div>
     </article>
   );
 }
