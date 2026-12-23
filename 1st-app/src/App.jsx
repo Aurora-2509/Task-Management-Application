@@ -40,7 +40,7 @@ export default function App() {
 
   const [saveGoal, setSaveGoal] = useState(null);
   function setGoal(goalData) {
-    setGoal(goalData);
+    setSaveGoal(goalData);
   }
 
   return (
@@ -55,7 +55,7 @@ export default function App() {
       <p className="balance">Token Balance: {balance}</p>
 
       <section className="addGoal">
-        {(saveGoal) ? <span>{saveGoal}</span> : <span>none</span>}
+        {(saveGoal) ? <span>{saveGoal.goal} - Deadline: {saveGoal.deadline}</span> : <span>none</span>}
         <button className="addGoalButton"
           type="button"
           onClick={() => setFormVisibility(true)}>
@@ -189,9 +189,9 @@ function GoalForm({ onClose, onSave }) {
 
     console.log(goalData);
     onSave(goalData);
-    onClose;
+    onClose();
   }
-//error on saving (sumitting) the form
+  
   return (
     <form onSubmit={handleSubmit}>
       <label htmlFor="goal">Your goal</label>
