@@ -13,27 +13,58 @@ body {
 
 /* app's main content container. */
 main {
-  max-width: 1100px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 24px;
+}
+
+.balance {
+  text-align: right;
 }
 
 /* Select className values.
    Class selectors start with a dot and match capitalization. */
 .Tasks,
 .taskDetails,
-.history {
+.History {
   margin-top: 24px;
-  padding: 20px;
+  padding: 16px;
   background-color: white;
   border: 1px solid #d5d9df;
   border-radius: 12px;
 }
 
+.workspace {
+  display: flex;           /* Tasks and details sit side by side. */
+  align-items: flex-start; /* Align their tops; keep independent heights. */
+  /*gap: 24px;                Space between the sections. */
+  gap: 0 /*set spacing later*/
+}
+
+.workspace > section {
+  /*flex: 1;                 Give sections equal shares of space. */
+  min-width: 0;            /* Allow them to shrink within the container. */
+  overflow-wrap: anywhere; /* Let long text wrap instead of overflowing. */
+}
+
+.workspace > .Tasks {
+  flex: 1.5;
+  margin-right: 40px; /*Spacing to the right of section*/
+}
+
+.workspace > .taskDetails {
+  flex: 1.5;
+  margin-right: 10px;
+}
+
+.workspace > .History {
+  flex: 1;
+}
+
 /* Select <article> element such as a task or a task detail*/
 article {
-  padding: 16px;
-  border-bottom: 1px solid #d5d9df;
+  padding: 10px;
+  border-top: 1px solid #d5d9df;
 }
 
 /*For all buttons*/
@@ -57,6 +88,9 @@ button:focus-visible {
   border: none;
   border-radius: 6px;
   cursor: pointer;
+
+  display: block;
+  margin-left: auto;
 }
 
 /* Select enabled buttons while the pointer is over them. */
@@ -75,39 +109,13 @@ button:focus-visible {
 .task-title {
   padding: 10px 16px;
   font: inherit;
-  color: rgb(81, 86, 168);
+  color: rgb(31, 38, 177);
   background-color: white;
   font-weight: 600;
   font-size: larger;
   border: none;
   cursor: pointer;
-}
-
-.workspace {
-  display: flex;           /* Tasks and details sit side by side. */
-  align-items: flex-start; /* Align their tops; keep independent heights. */
-  /*gap: 24px;                Space between the sections. */
-  gap: 0 /*set spacing later*/
-}
-
-.workspace > section {
-  /*flex: 1;                 Give sections equal shares of space. */
-  min-width: 0;            /* Allow them to shrink within the container. */
-  overflow-wrap: anywhere; /* Let long text wrap instead of overflowing. */
-}
-
-.workspace > .Tasks {
-  flex: 2;
-  margin-right: 40px; /*Spacing to the right of section*/
-}
-
-.workspace > .taskDetails {
-  flex: 1;
-  margin-right: 10px;
-}
-
-.workspace > .History {
-  flex: 1;
+  text-align: left;
 }
 
 .task-row {
@@ -118,27 +126,12 @@ button:focus-visible {
   flex-wrap: wrap;                 /* Allow another line when space is tight. */
 }
 
-.task-title {
-  text-align: left;
-}
-
-.task-actions {
-  display: flex;          /* Token amount and Claim button share a row. */
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
 .taskHistory {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: space-between; 
   gap: 16px;
   text-align: right;
-}
-
-.historyTittle {
-  text-align: left;
 }
 
 .historyInfo {
@@ -147,7 +140,7 @@ button:focus-visible {
 }
 
 /* Stack the sections on smaller screens. */
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .workspace {
     flex-direction: column;
     align-items: stretch;
