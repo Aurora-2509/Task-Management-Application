@@ -32,8 +32,15 @@ export default function App() {
     setTask(taskList => taskList.map(task => task.id === id ? { ...task, completed: true } : task))
   }
 
-  function setHistory( id, time ) {
+  function setHistory(id, time) {
     setTask(taskList => taskList.map(task => task.id === id ? { ...task, completedAt: time } : task))
+  }
+
+  const [formVisibility, setFormVisibility] = useState(false);
+
+  const [saveGoal, setSaveGoal] = useState(null);
+  function setGoal(goalData) {
+    setGoal(goalData);
   }
 
   return (
@@ -46,6 +53,19 @@ export default function App() {
       })}</h3>
 
       <p className="balance">Token Balance: {balance}</p>
+
+      <section className="addGoal">
+        {(saveGoal) ? <span>{saveGoal}</span> : <span>none</span>}
+        <button className="addGoalButton"
+          type="button"
+          onClick={() => setFormVisibility(true)}>
+          Add a goal
+        </button>
+
+        {formVisibility && (
+          <GoalForm onClose={() => setFormVisibility(false)} onSave={setGoal}/>
+        )}
+      </section>
 
       <div className="workspace">
         <section className="Tasks">
@@ -103,8 +123,8 @@ function Task({ task, onSelect }) {
         className="task-title"
         type="button"
         onClick={handleSelect}>{task.title}
-        </button>
-        <span className="task-token">Token: {task.token}</span>
+      </button>
+      <span className="task-token">Token: {task.token}</span>
     </article>
   )
 }
@@ -148,8 +168,52 @@ function History({ task, onSelect }) {
         onClick={handleSelect}>{task.title}</button>
       <div className="historyInfo">
         <p>Token: {task.token}</p>
-        <p>{task.completedAt.toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}</p>
+        <p>{task.completedAt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}</p>
       </div>
     </article>
+  )
+}
+
+function GoalForm({ onClose, onSave }) {
+//Explaination starts here
+  const [goal, setGoal] = useState("");
+  const [deadline, setDeadline] = useState("");
+
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    const goalData = {
+      goal, 
+      deadline
+    };
+
+    console.log(goalData);
+    onSave(goalData);
+    onClose;
+  }
+//error on saving (sumitting) the form
+  return (
+    <form onSubmit={handleSubmit}>
+      <label htmlFor="goal">Your goal</label>
+      <textarea 
+      id="goal" 
+      value={goal}
+      onChange={event => setGoal(event.target.value)}
+      required
+       />
+
+      <label htmlFor="deadline">Deadline</label>
+      <input 
+      type="date" 
+      id="deadline"
+      value={deadline}
+      onChange={event => setDeadline(event.target.value)}
+      required />
+
+      <button type="submit">Save</button>
+      <button type="button"
+        onClick={onClose}>Cancel</button>
+
+    </form>
   )
 }
