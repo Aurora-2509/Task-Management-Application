@@ -1,14 +1,14 @@
-export function planner (goalData) {
+export function planner(goalData) {
     const title = "new task";
     const token = 20;
-    const description = "Description placeholder";
+    const description = goalData.goal;
 
 
-    return (
-        taskData(
+    return {
+
         title,
         token,
         description
-        )
-    )
+
+    }
 }

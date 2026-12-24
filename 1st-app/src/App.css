@@ -22,6 +22,33 @@ main {
   text-align: right;
 }
 
+.addGoal {
+  padding: 16px;
+  background-color: white;
+  border: 1px solid #d5d9df;
+  border-radius: 16px;
+  column-gap: 20px;
+}
+
+.addGoalButton {
+  font: inherit;
+  color: rgb(31, 38, 177);
+  background: transparent;
+  font-weight: 600;
+  font-size: larger;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  display: block;
+  margin-inline: auto; /*put a button in the center*/
+}
+
+.GoalAction {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
 /* Select className values.
    Class selectors start with a dot and match capitalization. */
 .Tasks,
@@ -80,7 +107,7 @@ button:focus-visible {
 }
 
 /* Select claim button only. */
-.claimButton {
+.ActionButton {
   padding: 10px 16px;
   font: inherit;
   color: white;
@@ -88,18 +115,20 @@ button:focus-visible {
   border: none;
   border-radius: 6px;
   cursor: pointer;
+}
 
+.claimButton {
   display: block;
   margin-left: auto;
 }
 
 /* Select enabled buttons while the pointer is over them. */
-.claimButton:hover:not(:disabled) {
+.ActionButton:hover:not(:disabled) {
   background-color: #1037b6;
 }
 
 /* React sets disabled={claimed}; CSS styles that state. */
-.claimButton:disabled {
+.ActionButton:disabled {
   background-color: #e0e3e8;
   color: #555;
   cursor: default;
@@ -110,7 +139,7 @@ button:focus-visible {
   padding: 10px 16px;
   font: inherit;
   color: rgb(31, 38, 177);
-  background-color: white;
+  background: transparent;
   font-weight: 600;
   font-size: larger;
   border: none;
@@ -155,4 +184,30 @@ button:focus-visible {
     margin-right: 0;
     
   }
+}
+/*Set the form labels not stacking with input*/
+form label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+/*Form design*/
+.form {
+  font: inherit;
+  border-radius: 8px;
+  background-color:aliceblue;
+  border-color: transparent;
+}
+
+.goal-field {
+  width: 100%;
+  min-height: 20px;
+  resize: none;
+  padding: 10px;
+}
+
+.form-field:focus {
+  outline: 2px solid #4866ca;
+  outline-offset: 2px;
+  border-color: #3155c6;
 }

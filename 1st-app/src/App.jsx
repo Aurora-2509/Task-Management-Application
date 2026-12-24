@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 import ".//App.css"
+import { planner } from ".//planner.js"
 
 export default function App() {
   const [balance, setBalance] = useState(0);
 
   const [selectedTaskID, setSelectedTaskID] = useState(null);
 
-  const [taskList, setTask] = useState([{ id: 1, title: "Task 1", token: 15, description: "This is description", completed: false, completedAt: null },
-  { id: 2, title: "Task 2", token: 5, description: "This is another description", completed: false, completedAt: null },
-  { id: 3, title: "Task 3", token: 5, description: "This is a long description in case the actual description is super long", completed: false, completedAt: null }
+  const [taskList, setTask] = useState([
+      { id: 1, title: "Task 1", token: 15, description: "This is description", completed: false, completedAt: null },
+    { id: 2, title: "Task 2", token: 5, description: "This is another description", completed: false, completedAt: null },
+    { id: 3, title: "Task 3", token: 5, description: "This is a long description in case the actual description is super long", completed: false, completedAt: null }
   ]);
 
   const selectedTask = taskList.find(task => task.id === selectedTaskID);
@@ -38,9 +40,17 @@ export default function App() {
 
   const [formVisibility, setFormVisibility] = useState(false);
 
-  const [saveGoal, setSaveGoal] = useState(null);
   function setGoal(goalData) {
-    setSaveGoal(goalData);
+    const taskToAdd = planner(goalData)
+    const newTask = ({
+      id: crypto.randomUUID(),
+      title: taskToAdd.title,
+      token: taskToAdd.token,
+      description: taskToAdd.description,
+      completed: false,
+      completedAt: null
+    });
+    setTask(previous => [...previous, newTask])
   }
 
   return (
@@ -55,7 +65,6 @@ export default function App() {
       <p className="balance">Token Balance: {balance}</p>
 
       <section className="addGoal">
-        {(saveGoal) ? <span>{saveGoal.goal} - Deadline: {saveGoal.deadline}</span> : <span>none</span>}
         <button className="addGoalButton"
           type="button"
           onClick={() => setFormVisibility(true)}>
@@ -63,7 +72,7 @@ export default function App() {
         </button>
 
         {formVisibility && (
-          <GoalForm onClose={() => setFormVisibility(false)} onSave={setGoal}/>
+          <GoalForm onClose={() => setFormVisibility(false)} onSave={setGoal} />
         )}
       </section>
 
@@ -146,7 +155,7 @@ function TaskDetails({ task, onComplete, onClaim, onHistory }) {
       <p>{task.description}</p>
 
       <button
-        className="claimButton"
+        className="ActionButton claimButton"
         type="button"
         disabled={task.completed}
         onClick={handleComplete}
@@ -175,7 +184,7 @@ function History({ task, onSelect }) {
 }
 
 function GoalForm({ onClose, onSave }) {
-//Explaination starts here
+  //Explaination starts here
   const [goal, setGoal] = useState("");
   const [deadline, setDeadline] = useState("");
 
@@ -183,37 +192,40 @@ function GoalForm({ onClose, onSave }) {
     event.preventDefault();
 
     const goalData = {
-      goal, 
+      goal,
       deadline
     };
 
     console.log(goalData);
-    onSave(goalData);
     onClose();
+    onSave(goalData);
+
   }
-  
+
   return (
     <form onSubmit={handleSubmit}>
       <label htmlFor="goal">Your goal</label>
-      <textarea 
-      id="goal" 
-      value={goal}
-      onChange={event => setGoal(event.target.value)}
-      required
-       />
+      <textarea
+        className="form goal-field"
+        id="goal"
+        value={goal}
+        onChange={event => setGoal(event.target.value)}
+        required
+      />
 
       <label htmlFor="deadline">Deadline</label>
-      <input 
-      type="date" 
-      id="deadline"
-      value={deadline}
-      onChange={event => setDeadline(event.target.value)}
-      required />
-
-      <button type="submit">Save</button>
-      <button type="button"
-        onClick={onClose}>Cancel</button>
-
+      <input
+        className="form date-field"
+        type="date"
+        id="deadline"
+        value={deadline}
+        onChange={event => setDeadline(event.target.value)}
+        required />
+      <div className="GoalAction">
+        <button className="ActionButton goalButtons" type="submit">Save</button>
+        <button className="ActionButton goalButtons" type="button"
+          onClick={onClose}>Cancel</button>
+      </div>
     </form>
   )
 }
