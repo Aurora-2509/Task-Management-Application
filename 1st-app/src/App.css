@@ -69,29 +69,27 @@ main {
 }
 
 .workspace > section {
-  /*flex: 1;                 Give sections equal shares of space. */
+  flex: 1;                 /*Give sections equal shares of space. */
   min-width: 0;            /* Allow them to shrink within the container. */
   overflow-wrap: anywhere; /* Let long text wrap instead of overflowing. */
+  gap: 40px
 }
 
 .workspace > .Tasks {
-  flex: 1.5;
-  margin-right: 40px; /*Spacing to the right of section*/
-}
-
-.workspace > .taskDetails {
-  flex: 1.5;
-  margin-right: 10px;
-}
-
-.workspace > .History {
-  flex: 1;
+  margin-right: 24px; /*Spacing to the right of section*/
 }
 
 /* Select <article> element such as a task or a task detail*/
 article {
   padding: 10px;
   border-top: 1px solid #d5d9df;
+}
+
+.historySummary {
+  margin-top: 16px;
+  margin-bottom: 16px;
+  font-size: 1.4rem;
+  font-weight: 600;
 }
 
 /*For all buttons*/

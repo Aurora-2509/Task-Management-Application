@@ -8,7 +8,7 @@ export default function App() {
   const [selectedTaskID, setSelectedTaskID] = useState(null);
 
   const [taskList, setTask] = useState([
-      { id: 1, title: "Task 1", token: 15, description: "This is description", completed: false, completedAt: null },
+    { id: 1, title: "Task 1", token: 15, description: "This is description", completed: false, completedAt: null },
     { id: 2, title: "Task 2", token: 5, description: "This is another description", completed: false, completedAt: null },
     { id: 3, title: "Task 3", token: 5, description: "This is a long description in case the actual description is super long", completed: false, completedAt: null }
   ]);
@@ -40,18 +40,28 @@ export default function App() {
 
   const [formVisibility, setFormVisibility] = useState(false);
 
-  function setGoal(goalData) {
-    const taskToAdd = planner(goalData)
-    const newTask = ({
+  function addGoal(goalData) {
+    const tasksToAdd = planner(goalData);
+    const newTasks = tasksToAdd.map(taskData => ({
+      ...taskData,
       id: crypto.randomUUID(),
-      title: taskToAdd.title,
-      token: taskToAdd.token,
-      description: taskToAdd.description,
       completed: false,
       completedAt: null
-    });
-    setTask(previous => [...previous, newTask])
+    }));
+
+    setTask(taskList => [...taskList, ...newTasks]);
+    // This line shows the details right after a task is added
+    // setSelectedTaskID(newTask.id);
   }
+
+  function editTask(toEditID, property, newState) {
+    setTask(taskList => taskList.map(task => task.id === toEditID ? { ...task, [property]: newState } : task))
+  }
+
+  function deleteTask(toDeleteID) {
+    setTask(taskList => taskList.filter(task => task.id !== toDeleteID));
+  }
+
 
   return (
     <main>
@@ -72,7 +82,7 @@ export default function App() {
         </button>
 
         {formVisibility && (
-          <GoalForm onClose={() => setFormVisibility(false)} onSave={setGoal} />
+          <GoalForm onClose={() => setFormVisibility(false)} onSave={addGoal} />
         )}
       </section>
 
@@ -102,20 +112,25 @@ export default function App() {
             <p>Select a task to see its details.</p>
           )}
         </section>
-
-        <section className="History">
-          <h2>History</h2>
-          {
-            taskList.filter(task => task.completed).map((task) => (
-              <History
-                key={task.id}
-                task={task}
-                onSelect={setSelectedTaskID}
-              />
-            ))
-          }
-        </section>
       </div>
+
+      <details className="History">
+        <summary className="historySummary">History</summary>
+        {
+          taskList.filter(task => task.completed).map((task) => (
+            <History
+              key={task.id}
+              task={task}
+              onSelect={setSelectedTaskID}
+            />
+          ))
+        }
+      </details>
+
+      {/* <section className="test">
+        <button type="button" onClick={() => editTask(1, "title", "Updated task")}>Edit Task</button>
+        <button type="button" onClick={() => deleteTask(2)}>deleteTask</button>
+      </section> */}
     </main>
   );
 }
