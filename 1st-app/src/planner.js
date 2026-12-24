@@ -9,6 +9,5 @@ export function planner(goalData) {
         description: "goal: " + [goalData.goal]
     })
 // A mock planner should divide a goal into multiple tasks and should return the task as an array
-
     return subTasks;
 }

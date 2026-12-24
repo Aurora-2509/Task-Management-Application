@@ -3,15 +3,46 @@ import ".//App.css"
 import { planner } from ".//planner.js"
 
 export default function App() {
-  const [balance, setBalance] = useState(0);
+  const [balance, setBalance] = useState(() => {
+  try {
+    const storedBalance = localStorage.getItem("balance");
+    return storedBalance === null ? 0 : JSON.parse(storedBalance);
+  } catch {
+    return 0;
+  }});
+
+  useEffect(() => {
+    localStorage.setItem("balance", JSON.stringify(balance));
+  }, [balance])
 
   const [selectedTaskID, setSelectedTaskID] = useState(null);
 
-  const [taskList, setTask] = useState([
-    { id: 1, title: "Task 1", token: 15, description: "This is description", completed: false, completedAt: null },
-    { id: 2, title: "Task 2", token: 5, description: "This is another description", completed: false, completedAt: null },
-    { id: 3, title: "Task 3", token: 5, description: "This is a long description in case the actual description is super long", completed: false, completedAt: null }
-  ]);
+  //const [taskList, setTask] = useState([
+  // { id: 1, title: "Task 1", token: 15, description: "This is description", completed: false, completedAt: null },
+  // { id: 2, title: "Task 2", token: 5, description: "This is another description", completed: false, completedAt: null },
+  // { id: 3, title: "Task 3", token: 5, description: "This is a long description in case the actual description is super long", completed: false, completedAt: null }
+  //]);
+
+  //Store taskList in local storage
+  // localStorage.setItem("tasks", JSON.stringify(taskList));
+
+  // const storedTasks = localStorage.getItem("tasks");
+  // const restoredTasks = storedTasks === null ? [] : JSON.parse(storedTasks);
+  // setTask(restoredTasks);
+//when the app is opened take the local storage taskslist, if the task list is 
+//empty then set empty, otherwise take the list, try catch makes this happen
+  const [taskList, setTask] = useState(() => {
+    try {
+      const storedTasks = localStorage.getItem("tasks");
+      return storedTasks === null ? [] : JSON.parse(storedTasks);
+    } catch {
+      return [];
+    }
+  });
+//useeffect runs this code after everytime the task list changes
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(taskList));
+  }, [taskList]);
 
   const selectedTask = taskList.find(task => task.id === selectedTaskID);
 
@@ -128,8 +159,8 @@ export default function App() {
       </details>
 
       {/* <section className="test">
-        <button type="button" onClick={() => editTask(1, "title", "Updated task")}>Edit Task</button>
-        <button type="button" onClick={() => deleteTask(2)}>deleteTask</button>
+        <button type="button" onClick={() => editTask(taskList[0].id, "title", "Updated task")}>Edit Task</button>
+        <button type="button" onClick={() => deleteTask(taskList[1].id)}>deleteTask</button>
       </section> */}
     </main>
   );
@@ -181,6 +212,7 @@ function TaskDetails({ task, onComplete, onClaim, onHistory }) {
   );
 }
 
+//FIXME Error handling needed, error happens to the completedAt
 function History({ task, onSelect }) {
   function handleSelect() {
     onSelect(task.id)
@@ -192,7 +224,7 @@ function History({ task, onSelect }) {
         onClick={handleSelect}>{task.title}</button>
       <div className="historyInfo">
         <p>Token: {task.token}</p>
-        <p>{task.completedAt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}</p>
+        <p>{task.completedAt ? new Date(task.completedAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : ""}</p>
       </div>
     </article>
   )
@@ -244,3 +276,7 @@ function GoalForm({ onClose, onSave }) {
     </form>
   )
 }
+
+/*localStorage.removeItem("tasks");
+localStorage.removeItem("balance");
+location.reload(); resetting app */
