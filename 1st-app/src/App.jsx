@@ -4,12 +4,13 @@ import { planner } from ".//planner.js"
 
 export default function App() {
   const [balance, setBalance] = useState(() => {
-  try {
-    const storedBalance = localStorage.getItem("balance");
-    return storedBalance === null ? 0 : JSON.parse(storedBalance);
-  } catch {
-    return 0;
-  }});
+    try {
+      const storedBalance = localStorage.getItem("balance");
+      return storedBalance === null ? 0 : JSON.parse(storedBalance);
+    } catch {
+      return 0;
+    }
+  });
 
   useEffect(() => {
     localStorage.setItem("balance", JSON.stringify(balance));
@@ -17,20 +18,8 @@ export default function App() {
 
   const [selectedTaskID, setSelectedTaskID] = useState(null);
 
-  //const [taskList, setTask] = useState([
-  // { id: 1, title: "Task 1", token: 15, description: "This is description", completed: false, completedAt: null },
-  // { id: 2, title: "Task 2", token: 5, description: "This is another description", completed: false, completedAt: null },
-  // { id: 3, title: "Task 3", token: 5, description: "This is a long description in case the actual description is super long", completed: false, completedAt: null }
-  //]);
-
-  //Store taskList in local storage
-  // localStorage.setItem("tasks", JSON.stringify(taskList));
-
-  // const storedTasks = localStorage.getItem("tasks");
-  // const restoredTasks = storedTasks === null ? [] : JSON.parse(storedTasks);
-  // setTask(restoredTasks);
-//when the app is opened take the local storage taskslist, if the task list is 
-//empty then set empty, otherwise take the list, try catch makes this happen
+  //when the app is opened take the local storage taskslist, if the task list is 
+  //empty then set empty, otherwise take the list, try catch makes this happen
   const [taskList, setTask] = useState(() => {
     try {
       const storedTasks = localStorage.getItem("tasks");
@@ -39,10 +28,23 @@ export default function App() {
       return [];
     }
   });
-//useeffect runs this code after everytime the task list changes
+  //useeffect runs this code after everytime the task list changes
   useEffect(() => {
     localStorage.setItem("tasks", JSON.stringify(taskList));
   }, [taskList]);
+
+  const [rewardList, setReward] = useState(() => {
+    try {
+      const storedRewards = localStorage.getItem("rewards");
+      return storedRewards === null ? [] : JSON.parse(storedRewards);
+    } catch {
+      return[];
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem("rewards", JSON.stringify(rewardList));
+  }, [rewardList]);
 
   const selectedTask = taskList.find(task => task.id === selectedTaskID);
 
@@ -93,6 +95,8 @@ export default function App() {
     setTask(taskList => taskList.filter(task => task.id !== toDeleteID));
   }
 
+  const [screen, setScreen] = useState("tasks");
+
 
   return (
     <main>
@@ -105,63 +109,101 @@ export default function App() {
 
       <p className="balance">Token Balance: {balance}</p>
 
-      <section className="addGoal">
-        <button className="addGoalButton"
-          type="button"
-          onClick={() => setFormVisibility(true)}>
-          Add a goal
-        </button>
+      <nav>
+        <button
+          className="taskScreen"
+          onClick={() => setScreen("tasks")}>Tasks</button>
 
-        {formVisibility && (
-          <GoalForm onClose={() => setFormVisibility(false)} onSave={addGoal} />
-        )}
-      </section>
+        <button
+          className="redeemScreen"
+          onClick={() => setScreen("redeem")}>Redeem</button>
 
-      <div className="workspace">
-        <section className="Tasks">
-          <h2>Tasks</h2>
-          {taskList.filter(task => !task.completed).map((task) => (
-            <Task
-              key={task.id}
-              task={task}
-              onSelect={setSelectedTaskID}
-            />
-          ))
-          }
-        </section>
+      </nav>
 
-        <section className="taskDetails">
-          <h2>Task Details</h2>
-          {selectedTask ? (
-            <TaskDetails
-              task={selectedTask}
-              onComplete={setComplete}
-              onClaim={earnTokens}
-              onHistory={setHistory}
-            />
-          ) : (
-            <p>Select a task to see its details.</p>
-          )}
-        </section>
-      </div>
+      {screen === "tasks" && (
+        <>
+          <section className="addGoal">
+            <button className="addGoalButton"
+              type="button"
+              onClick={() => setFormVisibility(true)}>
+              Add a goal
+            </button>
 
-      <details className="History">
-        <summary className="historySummary">History</summary>
-        {
-          taskList.filter(task => task.completed).map((task) => (
-            <History
-              key={task.id}
-              task={task}
-              onSelect={setSelectedTaskID}
-            />
-          ))
-        }
-      </details>
+            {formVisibility && (
+              <GoalForm onClose={() => setFormVisibility(false)} onSave={addGoal} />
+            )}
+          </section>
 
-      {/* <section className="test">
+          <div className="workspace">
+            <section className="Tasks">
+              <h2>Tasks</h2>
+              {taskList.filter(task => !task.completed).map((task) => (
+                <Task
+                  key={task.id}
+                  task={task}
+                  onSelect={setSelectedTaskID}
+                />
+              ))
+              }
+            </section>
+
+            <section className="taskDetails">
+              <h2>Task Details</h2>
+              {selectedTask ? (
+                <TaskDetails
+                  task={selectedTask}
+                  onComplete={setComplete}
+                  onClaim={earnTokens}
+                  onHistory={setHistory}
+                />
+              ) : (
+                <p>Select a task to see its details.</p>
+              )}
+            </section>
+          </div>
+
+          <details className="History">
+            <summary className="historySummary">History</summary>
+            {
+              taskList.filter(task => task.completed).map((task) => (
+                <History
+                  key={task.id}
+                  task={task}
+                  onSelect={setSelectedTaskID}
+                />
+              ))
+            }
+          </details>
+          {/* <section className="test">
         <button type="button" onClick={() => editTask(taskList[0].id, "title", "Updated task")}>Edit Task</button>
         <button type="button" onClick={() => deleteTask(taskList[1].id)}>deleteTask</button>
       </section> */}
+        </>
+      )}
+
+      {screen === "redeem" && (
+        <>
+        {/* <details className="rewardChange">
+          <summary>Make changes to your rewards</summary>
+        </details> */}
+        
+        {/* place holder for the pop-up badge  */}
+
+        <div className="workspace">
+          <section className="rewards">
+            <h2>Rewards</h2>
+          </section>
+
+          <section className="rewardDetails">
+            <h2>Details</h2>
+          </section>
+        </div>
+
+        <details className="rewardHistory">
+          <summary className="historySummary">History</summary>
+        </details>
+        </>
+      )}
     </main>
   );
 }
@@ -212,7 +254,6 @@ function TaskDetails({ task, onComplete, onClaim, onHistory }) {
   );
 }
 
-//FIXME Error handling needed, error happens to the completedAt
 function History({ task, onSelect }) {
   function handleSelect() {
     onSelect(task.id)
@@ -274,6 +315,68 @@ function GoalForm({ onClose, onSave }) {
           onClick={onClose}>Cancel</button>
       </div>
     </form>
+  )
+}
+
+function Reward({ reward, onSelect }){
+  function handleSelect() {
+    onSelect(reward.id)
+  }
+
+  return (
+    <article className="reward-row">
+      <button
+        className="reward-title"
+        type="button"
+        onClick={handleSelect}>{reward.title}
+      </button>
+      <span className="task-token">Token: {reward.token}</span>
+    </article>
+  )
+}
+
+function RewardDetails({ reward, onComplete, onUsed, onHistory }) {
+
+  function handleComplete() {
+    if (reward.completed) return;
+    onComplete(reward.id)
+    onUsed(reward.token)
+
+    const clickTime = new Date();
+    onHistory(reward.id, clickTime)
+  }
+  return (
+    <article>
+      <h2>{reward.title}</h2>
+      <p>Token: {reward.token}</p>
+      <p>{reward.description}</p>
+
+      <button
+        className="ActionButton claimButton"
+        type="button"
+        disabled={reward.completed}
+        onClick={handleComplete}
+      >
+        {reward.completed ? "Used" : "Use"}
+      </button>
+    </article>
+  );
+}
+
+function RewardHistory({ reward, onSelect }) {
+  function handleSelect() {
+    onSelect(reward.id)
+  }
+  return (
+    <article className="rewardHistory">
+      <button className="reward-title"
+        type="button"
+        onClick={handleSelect}>{reward.title}</button>
+      <div className="historyInfo">
+        <p>Token: {reward.token}</p>
+        <p>{reward.completedAt ? new Date(reward.completedAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : ""}</p>
+      </div>
+    </article>
   )
 }
 
