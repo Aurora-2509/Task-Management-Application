@@ -51,8 +51,8 @@ main {
 
 /* Select className values.
    Class selectors start with a dot and match capitalization. */
-.Tasks,
-.taskDetails,
+.workspace1,
+.workspace2,
 .History {
   margin-top: 24px;
   padding: 16px;
@@ -75,7 +75,7 @@ main {
   gap: 40px
 }
 
-.workspace > .Tasks {
+.workspace > .workspace1 {
   margin-right: 24px; /*Spacing to the right of section*/
 }
 
