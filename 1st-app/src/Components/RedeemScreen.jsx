@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import { rewardRule } from "..//rewardRule";
+import { RewardRule } from "..//rewardRule";
 import "..//App.css";
 import AddRewardForm from "./AddRewardForm.jsx"
-import editRewardForm from "./editRewardForm.jsx";
+import EditRewardForm from "./editRewardForm.jsx";
 
 export default function RedeemScreen({ onUse }) {
 
@@ -32,19 +32,21 @@ export default function RedeemScreen({ onUse }) {
   }
 
   function addReward(rewardData) {
-    const rewardToAdd = rewardRule(rewardData);
+    const rewardToAdd = RewardRule(rewardData);
     const newReward = {
       ...rewardToAdd,
-      id: crypto.randomUUID,
+      title: "test",
+      token: 5,
+      id: crypto.randomUUID(),
       completed: false,
       completedAt: null
     }//Temporary, change later
     setReward(rewardList => [...rewardList, newReward]); //temporarily treat new reward as on object
   }
 
-    const edittingReward = rewardList.find(reward => reward.id === toEditID);
-  function updateReward(updatedFields){
-    setReward(rewardList => rewardList.map(reward => reward.id === toEditID ? {...reward, ...updatedFields} : reward));
+  const edittingReward = rewardList.find(reward => reward.id === toEditID);
+  function updateReward(updatedFields) {
+    setReward(rewardList => rewardList.map(reward => reward.id === toEditID ? { ...reward, ...updatedFields } : reward));
     setEditID(null);
   }
 
@@ -55,10 +57,10 @@ export default function RedeemScreen({ onUse }) {
       {/* <details className="rewardChange">
           <summary>Make changes to your rewards</summary>
         </details> */}
-      
+
       <section className="editReward">
         {edittingReward && (
-          <editRewardForm reward={edittingReward} onSave={updateReward} onClose={() => setEditID(null)}/>
+          <EditRewardForm reward={edittingReward} onSave={updateReward} onClose={() => setEditID(null)}/>
         )}
       </section>
 
@@ -78,7 +80,7 @@ export default function RedeemScreen({ onUse }) {
       <div className="workspace">
         <section className="workspace1">
           <h2>Rewards</h2>
-          {rewardList.filter(reward => !reward.completed).map((reward) => (
+          {rewardList.filter(reward => !reward.completed).map(reward => (
             <Reward
               key={reward.id}
               reward={reward}
@@ -102,7 +104,7 @@ export default function RedeemScreen({ onUse }) {
       <details className="History">
         <summary className="historySummary">History</summary>
         {rewardList.filter(reward => reward.completed).map((reward) => (
-          <RewardHistory reward={reward} onSelect={setSelectedRewardID} />
+          <RewardHistory key={reward.id} reward={reward} onSelect={setSelectedRewardID} />
         ))}
       </details>
     </main>
@@ -136,7 +138,7 @@ function RewardDetails({ reward, onComplete, onEdit }) {
     <article>
       <h2>{reward.title}</h2>
       <p>Token: {reward.token}</p>
-      <p>{reward.description}</p>
+      {/* <p>{reward.sastifaction}</p> */}
 
       <button
         className="ActionButton 

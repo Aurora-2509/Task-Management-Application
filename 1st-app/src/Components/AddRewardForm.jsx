@@ -8,10 +8,10 @@ export default function AddRewardForm({ onSave, onClose }) {
   const [socialApproval, setSocialApproval] = useState("");
 
   function handleSubmit(event) {
-    event.prevenDefault();
+    event.preventDefault();
 
     const rewardData = {
-      rewardName,
+      title: rewardName,
       category,
       sastifaction,
       flag,
@@ -19,8 +19,8 @@ export default function AddRewardForm({ onSave, onClose }) {
     };
 
     console.log(rewardData);
+    onSave(rewardData);
     onClose();
-    onSave(rewardData)
   }
   return (
     <form className="addRewardForm" onSubmit={handleSubmit}>

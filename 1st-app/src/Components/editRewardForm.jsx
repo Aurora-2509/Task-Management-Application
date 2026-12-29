@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function editRewardForm({ onSave, onClose, reward }) {
+export default function EditRewardForm({ onSave, onClose, reward }) {
     const [rewardName, setRewardName] = useState(reward.title);
     const [category, setCategory] = useState(reward.category);
     const [sastifaction, setSastifaction] = useState(reward.sastifaction);
@@ -8,7 +8,7 @@ export default function editRewardForm({ onSave, onClose, reward }) {
     const [socialApproval, setSocialApproval] = useState(reward.socialApproval);
 
     function handleSubmit(event) {
-        event.prevenDefault();
+        event.preventDefault();
 
         const updatedReward = {
             rewardName,

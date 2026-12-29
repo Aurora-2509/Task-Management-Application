@@ -71,3 +71,7 @@ export default function App() {
     </main>
   );
 }
+//Enforce the balance blockade
+localStorage.removeItem("rewards")
+localStorage.removeItem("balance")
+localStorage.removeItem("tasks")
