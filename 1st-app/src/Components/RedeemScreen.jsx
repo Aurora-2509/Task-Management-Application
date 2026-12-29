@@ -2,10 +2,12 @@ import { useState, useEffect } from "react";
 import { rewardRule } from "..//rewardRule";
 import "..//App.css";
 import AddRewardForm from "./AddRewardForm.jsx"
+import editRewardForm from "./editRewardForm.jsx";
 
 export default function RedeemScreen({ onUse }) {
 
   const [addFormVisible, setaddFormVisible] = useState(false);
+  const [toEditID, setEditID] = useState(null);
 
   const [rewardList, setReward] = useState(() => {
     try {
@@ -26,7 +28,7 @@ export default function RedeemScreen({ onUse }) {
   function setUsedReward(id, time) {
     const usedToken = rewardList.find(reward => reward.id === id).token;
     onUse(usedToken);
-    setReward(rewardList => rewardList.map(reward => reward.id === id? {...reward, completed: true, completedAt: time} : reward))
+    setReward(rewardList => rewardList.map(reward => reward.id === id ? { ...reward, completed: true, completedAt: time } : reward))
   }
 
   function addReward(rewardData) {
@@ -40,11 +42,25 @@ export default function RedeemScreen({ onUse }) {
     setReward(rewardList => [...rewardList, newReward]); //temporarily treat new reward as on object
   }
 
+    const edittingReward = rewardList.find(reward => reward.id === toEditID);
+  function updateReward(updatedFields){
+    setReward(rewardList => rewardList.map(reward => reward.id === toEditID ? {...reward, ...updatedFields} : reward));
+    setEditID(null);
+  }
+
+
+
   return (
     <main>
       {/* <details className="rewardChange">
           <summary>Make changes to your rewards</summary>
         </details> */}
+      
+      <section className="editReward">
+        {edittingReward && (
+          <editRewardForm reward={edittingReward} onSave={updateReward} onClose={() => setEditID(null)}/>
+        )}
+      </section>
 
       <section className="addReward">
         <button className="addReward"
@@ -77,7 +93,8 @@ export default function RedeemScreen({ onUse }) {
           {selectedReward ? (
             <RewardDetails
               reward={selectedReward}
-              onComplete={setUsedReward} />
+              onComplete={setUsedReward}
+              onEdit={setEditID} />
           ) : <p>Select a reward to see its details.</p>}
         </section>
       </div>
@@ -108,7 +125,7 @@ function Reward({ reward, onSelect }) {
   )
 }
 
-function RewardDetails({ reward, onComplete }) {
+function RewardDetails({ reward, onComplete, onEdit }) {
 
   function handleComplete() {
     if (reward.completed) return;
@@ -121,6 +138,12 @@ function RewardDetails({ reward, onComplete }) {
       <p>Token: {reward.token}</p>
       <p>{reward.description}</p>
 
+      <button
+        className="ActionButton 
+      editButton"
+        type="button"
+        onClick={() => onEdit(reward.id)}>
+        Edit</button>
       <button
         className="ActionButton claimButton"
         type="button"

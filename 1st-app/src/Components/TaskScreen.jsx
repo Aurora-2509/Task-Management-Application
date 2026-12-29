@@ -23,7 +23,6 @@ export default function TaskScreen({ onClaim }) {
     const [selectedTaskID, setSelectedTaskID] = useState(null);
     const selectedTask = taskList.find(task => task.id === selectedTaskID);
 
-    //Handle token balance
 
     function setComplete(id, time) {
         const claimedToken = taskList.find(task => task.id === id).token;
@@ -42,10 +41,6 @@ export default function TaskScreen({ onClaim }) {
 
          setTask(taskList => [...taskList, ...newTasks]);
 
-        // onAddTask(newTasks);
-        // setTask(taskList => [...taskList, ...newTasks]);
-        // This line shows the details right after a task is added
-        // setSelectedTaskID(newTask.id);
     }
 
 
