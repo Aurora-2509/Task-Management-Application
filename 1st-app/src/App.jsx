@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ".//App.css";
-import TaskScreen from "./TaskScreen";
-import RedeemScreen from "./RedeemScreen";
+import TaskScreen from "./Components/TaskScreen";
+import RedeemScreen from "./Components/RedeemScreen";
 
 export default function App() {
   const [balance, setBalance] = useState(() => {
@@ -17,34 +17,6 @@ export default function App() {
     localStorage.setItem("balance", JSON.stringify(balance));
   }, [balance])
 
-  //when the app is opened take the local storage taskslist, if the task list is 
-  //empty then set empty, otherwise take the list, try catch makes this happen
-  const [taskList, setTask] = useState(() => {
-    try {
-      const storedTasks = localStorage.getItem("tasks");
-      return storedTasks === null ? [] : JSON.parse(storedTasks);
-    } catch {
-      return [];
-    }
-  });
-  //useeffect runs this code after everytime the task list changes
-  useEffect(() => {
-    localStorage.setItem("tasks", JSON.stringify(taskList));
-  }, [taskList]);
-
-  const [rewardList, setReward] = useState(() => {
-    try {
-      const storedRewards = localStorage.getItem("rewards");
-      return storedRewards === null ? [] : JSON.parse(storedRewards);
-    } catch {
-      return [];
-    }
-  })
-
-  useEffect(() => {
-    localStorage.setItem("rewards", JSON.stringify(rewardList));
-  }, [rewardList]);
-
   //Update day and time
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
@@ -57,20 +29,12 @@ export default function App() {
 
   const [screen, setScreen] = useState("tasks");
 
-  function handleClaim (taskID, completeTime) {
-    const tokenEarned = taskList.find(task => task.id === taskID)?.token;
-    setBalance(balance => balance + tokenEarned);
-    setTask(taskList => taskList.map(task => task.id === taskID ? {...task, completed: true, completedAt: completeTime} : task));
+  function handleClaim (claimedToken) {
+    setBalance(balance => balance + claimedToken);
   }
 
-  function addTasks (newTasks) {
-    setTask(taskList => [...taskList, ...newTasks]);
-  }
-
-  function handleUse (rewardID, useTime) {
-    const tokenUsed = rewardList.find(reward => reward.id === rewardID)?.token;
-    setBalance(balance => balance - tokenUsed);
-    setReward(rewardList => rewardList.map(reward => reward.id === rewardID ? {...reward, completed: true, completedAt: useTime} : reward));
+  function handleUse (usedToken) {
+    setBalance(balance => balance - usedToken);
   }
 
   return (
@@ -96,12 +60,12 @@ export default function App() {
       </nav>
 
       {screen === "tasks" && (
-        <TaskScreen taskList={taskList} onClaim={handleClaim} onAddTask={addTasks}>
+        <TaskScreen onClaim={handleClaim}>
         </TaskScreen>
       )}
 
       {screen === "redeem" && (
-        <RedeemScreen rewardList={rewardList} onUse={handleUse}>
+        <RedeemScreen onUse={handleUse}>
         </RedeemScreen>
       )}
     </main>

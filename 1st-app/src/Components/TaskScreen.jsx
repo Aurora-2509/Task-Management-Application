@@ -1,18 +1,35 @@
-import { useState } from "react";
-import { planner } from ".//planner";
-import ".//App.css";
+import { useState, useEffect } from "react";
+import { planner } from "../planner";
+import "..//App.css";
+import GoalForm from "./TaskScreenForm";
 
-export default function TaskScreen({ taskList, onClaim, onAddTask }) {
+export default function TaskScreen({ onClaim }) {
+
+    const [formVisibility, setFormVisibility] = useState(false);
+
+    const [taskList, setTask] = useState(() => {
+        try {
+            const storedTasks = localStorage.getItem("tasks");
+            return storedTasks === null ? [] : JSON.parse(storedTasks);
+        } catch {
+            return [];
+        }
+    });
+
+    useEffect(() => {
+        localStorage.setItem("tasks", JSON.stringify(taskList));
+    }, [taskList]);
+
     const [selectedTaskID, setSelectedTaskID] = useState(null);
     const selectedTask = taskList.find(task => task.id === selectedTaskID);
 
     //Handle token balance
 
     function setComplete(id, time) {
-        onClaim(id, time)
+        const claimedToken = taskList.find(task => task.id === id).token;
+        onClaim(claimedToken);
+        setTask(taskList => taskList.map(task => task.id === id ? {...task, completed: true, completedAt: time} : task))
     }
-
-    const [formVisibility, setFormVisibility] = useState(false);
 
     function addGoal(goalData) {
         const tasksToAdd = planner(goalData);
@@ -23,11 +40,14 @@ export default function TaskScreen({ taskList, onClaim, onAddTask }) {
             completedAt: null
         }));
 
-        onAddTask(newTasks);
+         setTask(taskList => [...taskList, ...newTasks]);
+
+        // onAddTask(newTasks);
         // setTask(taskList => [...taskList, ...newTasks]);
         // This line shows the details right after a task is added
         // setSelectedTaskID(newTask.id);
     }
+
 
     function editTask(toEditID, property, newState) {
         setTask(taskList => taskList.map(task => task.id === toEditID ? { ...task, [property]: newState } : task))
@@ -69,8 +89,8 @@ export default function TaskScreen({ taskList, onClaim, onAddTask }) {
                         <TaskDetails
                             task={selectedTask}
                             onComplete={setComplete}
-                            // onClaim={earnTokens}
-                            // onHistory={setHistory}
+                        // onClaim={earnTokens}
+                        // onHistory={setHistory}
                         />
                     ) : (
                         <p>Select a task to see its details.</p>
@@ -157,52 +177,5 @@ function History({ task, onSelect }) {
                 <p>{task.completedAt ? new Date(task.completedAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : ""}</p>
             </div>
         </article>
-    )
-}
-
-function GoalForm({ onClose, onSave }) {
-    //Explaination starts here
-    const [goal, setGoal] = useState("");
-    const [deadline, setDeadline] = useState("");
-
-    function handleSubmit(event) {
-        event.preventDefault();
-
-        const goalData = {
-            goal,
-            deadline
-        };
-
-        console.log(goalData);
-        onClose();
-        onSave(goalData);
-
-    }
-
-    return (
-        <form onSubmit={handleSubmit}>
-            <label htmlFor="goal">Your goal</label>
-            <textarea
-                className="form goal-field"
-                id="goal"
-                value={goal}
-                onChange={event => setGoal(event.target.value)}
-                required
-            />
-
-            <label htmlFor="deadline">Deadline</label>
-            <input
-                className="form date-field"
-                type="date"
-                id="deadline"
-                value={deadline}
-                onChange={event => setDeadline(event.target.value)}
-                required />
-            <div className="GoalAction">
-                <button className="ActionButton goalButtons" type="submit">Save</button>
-                <button className="ActionButton goalButtons" type="button"
-                    onClick={onClose}>Cancel</button>
-            </div>
-        </form>
     )
 }
