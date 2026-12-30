@@ -6,12 +6,17 @@ export default function EditRewardForm({ onSave, onClose, reward }) {
     const [sastifaction, setSastifaction] = useState(reward.sastifaction);
     const [flag, setFlag] = useState(reward.flag);
     const [socialApproval, setSocialApproval] = useState(reward.socialApproval);
-
+    {/*FIXME: enforce permission to edit */}
     function handleSubmit(event) {
         event.preventDefault();
 
+        if (!rewardName.trim()) {
+            alert("Please enter valid name.");
+            return;
+        }
+
         const updatedReward = {
-            rewardName,
+            rewardName: rewardName.trim(),
             category,
             sastifaction,
             flag,
@@ -42,6 +47,19 @@ export default function EditRewardForm({ onSave, onClose, reward }) {
                 </select>
             </label>
 
+            {category === "Leisure/Screen Privileges" && (<label>Flag
+                <select value={flag}
+                    onChange={event => setFlag(event.target.value)}
+                    required>
+                    <option value="" disabled>Choose a category</option>
+                    <option value="" disabled>Choose a flag</option>
+                    <option value="Feed Scrolling/ Social Media">Feed Scrolling/ Social Media</option>
+                    <option value="Gaming">Gaming</option>
+                    <option value="Streaming">Streaming</option>
+                    <option value="Near Bed-time">Near Bed-time</option>
+                </select>
+            </label>)}
+
             <fieldset>
                 <legend>How good you feel about this reward?</legend>
 
@@ -71,18 +89,18 @@ export default function EditRewardForm({ onSave, onClose, reward }) {
                 </label>
             </fieldset>
 
-            <label>Flag
-                <select value={flag}
-                    onChange={event => setFlag(event.target.value)}>
-                    <option value="Feed Scrolling/ Social Media">Feed Scrolling/ Social Media</option>
-                    <option value="Gaming">Gaming</option>
-                    <option value="Streaming">Streaming</option>
-                    <option value="Near Bed-time">Near Bed-time</option>
-                </select>
-            </label>
-
             <fieldset>
                 <legend>Will the reward involve social/natural tie-in?</legend>
+                <label>
+                    <input
+                        type="radio"
+                        value="N/A"
+                        name="socialApproval"
+                        checked={socialApproval === "N/A"}
+                        onChange={event => setSocialApproval(event.target.value)}
+                    /> N/A
+                </label>
+
                 <label>
                     <input
                         type="radio"

@@ -4,7 +4,7 @@ import "..//App.css";
 import AddRewardForm from "./AddRewardForm.jsx"
 import EditRewardForm from "./editRewardForm.jsx";
 
-export default function RedeemScreen({ onUse }) {
+export default function RedeemScreen({ onUse, balance }) {
 
   const [addFormVisible, setaddFormVisible] = useState(false);
   const [toEditID, setEditID] = useState(null);
@@ -96,7 +96,8 @@ export default function RedeemScreen({ onUse }) {
             <RewardDetails
               reward={selectedReward}
               onComplete={setUsedReward}
-              onEdit={setEditID} />
+              onEdit={setEditID}
+              balance={balance} />
           ) : <p>Select a reward to see its details.</p>}
         </section>
       </div>
@@ -127,10 +128,16 @@ function Reward({ reward, onSelect }) {
   )
 }
 
-function RewardDetails({ reward, onComplete, onEdit }) {
+function RewardDetails({ reward, onComplete, onEdit, balance }) {
 
   function handleComplete() {
     if (reward.completed) return;
+    if (reward.token > balance) {
+      alert (
+        'Not enough token.'
+      )//temporary
+      return;
+    }
     const clickTime = new Date();
     onComplete(reward.id, clickTime);
   }

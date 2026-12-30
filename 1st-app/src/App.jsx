@@ -65,7 +65,7 @@ export default function App() {
       )}
 
       {screen === "redeem" && (
-        <RedeemScreen onUse={handleUse}>
+        <RedeemScreen onUse={handleUse} balance={balance}>
         </RedeemScreen>
       )}
     </main>

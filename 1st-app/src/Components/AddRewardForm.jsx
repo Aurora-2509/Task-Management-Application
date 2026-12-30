@@ -10,8 +10,13 @@ export default function AddRewardForm({ onSave, onClose }) {
   function handleSubmit(event) {
     event.preventDefault();
 
+    if (!rewardName.trim()) {
+      alert("Please enter valid name.");
+      return;
+    }
+
     const rewardData = {
-      title: rewardName,
+      rewardName: rewardName.trim(),
       category,
       sastifaction,
       flag,
@@ -33,7 +38,9 @@ export default function AddRewardForm({ onSave, onClose }) {
 
       <label> Category
         <select value={category}
-          onChange={event => setCategory(event.target.value)}>
+          onChange={event => setCategory(event.target.value)}
+          required>
+          <option value="" disabled>Choose a category</option>
           <option value="Rest/Treat">Treats/Rest</option>
           <option value="Leisure/Screen Privileges">Leisure/Screen Privileges</option>
           <option value="Social/Shared Plans">Social/Shared Plans</option>
@@ -41,6 +48,18 @@ export default function AddRewardForm({ onSave, onClose }) {
           <option value="Competence/Mastery">Competence/Mastery</option>
         </select>
       </label>
+
+      {category === "Leisure/Screen Privileges" && (<label>Flag
+        <select value={flag}
+          onChange={event => setFlag(event.target.value)}
+          required>
+          <option value="" disabled>Choose a flag</option>
+          <option value="Feed Scrolling/ Social Media">Feed Scrolling/ Social Media</option>
+          <option value="Gaming">Gaming</option>
+          <option value="Streaming">Streaming</option>
+          <option value="Near Bed-time">Near Bed-time</option>
+        </select>
+      </label>)}
 
       <fieldset>
         <legend>How good you feel about this reward?</legend>
@@ -51,7 +70,8 @@ export default function AddRewardForm({ onSave, onClose }) {
             value="Low"
             name="sastifaction"
             checked={sastifaction === "Low"}
-            onChange={event => setSastifaction(event.target.value)}/>Low
+            onChange={event => setSastifaction(event.target.value)}
+            required />Low
         </label>
         <label>
           <input
@@ -59,7 +79,7 @@ export default function AddRewardForm({ onSave, onClose }) {
             value="Medium"
             name="sastifaction"
             checked={sastifaction === "Medium"}
-            onChange={event => setSastifaction(event.target.value)}/>Medium
+            onChange={event => setSastifaction(event.target.value)} />Medium
         </label>
         <label>
           <input
@@ -67,39 +87,40 @@ export default function AddRewardForm({ onSave, onClose }) {
             value="High"
             name="sastifaction"
             checked={sastifaction === "High"}
-            onChange={event => setSastifaction(event.target.value)}/>High
+            onChange={event => setSastifaction(event.target.value)} />High
         </label>
       </fieldset>
 
-      <label>Flag
-        <select value={flag}
-          onChange={event => setFlag(event.target.value)}>
-          <option value="Feed Scrolling/ Social Media">Feed Scrolling/ Social Media</option>
-          <option value="Gaming">Gaming</option>
-          <option value="Streaming">Streaming</option>
-          <option value="Near Bed-time">Near Bed-time</option>
-        </select>
-      </label>
 
       <fieldset>
-        <legend>Will the reward involve social/natural tie-in?</legend>
+        <legend>Will the reward involve social/natural tie-in?(Optional)</legend>
         <label>
           <input
-          type="radio"
-          value="yes"
-          name="socialApproval"
-          checked={socialApproval === "yes"}
-          onChange={event => setSocialApproval(event.target.value)}
+            type="radio"
+            value="N/A"
+            name="socialApproval"
+            checked={socialApproval === "N/A"}
+            onChange={event => setSocialApproval(event.target.value)}
+          /> N/A
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            value="yes"
+            name="socialApproval"
+            checked={socialApproval === "yes"}
+            onChange={event => setSocialApproval(event.target.value)}
           /> Yes
         </label>
 
         <label>
           <input
-          type="radio"
-          value="no"
-          name="socialApproval"
-          checked={socialApproval === "no"}
-          onChange={event => setSocialApproval(event.target.value)}
+            type="radio"
+            value="no"
+            name="socialApproval"
+            checked={socialApproval === "no"}
+            onChange={event => setSocialApproval(event.target.value)}
           /> No
         </label>
       </fieldset>

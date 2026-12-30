@@ -6,8 +6,23 @@ export default function GoalForm({ onClose, onSave }) {
     const [motivation, setMotivation] = useState("");
     const [accountability, setAcc] = useState("");
 
+    //Handle err input
+    const min = new Date();
+    min.setDate(min.getDate() + 1);
+    const minDeadline = [
+        min.getFullYear(),
+        String(min.getMonth() + 1).padStart(2, "0"),
+        String(min.getDate()).padStart(2, "0"),
+    ].join("-");
+
+
     function handleSubmit(event) {
         event.preventDefault();
+
+        if (!goal.trim()) {
+            alert("Please enter valid goal.");
+            return;
+        }
 
         const goalData = {
             goal,
@@ -33,52 +48,77 @@ export default function GoalForm({ onClose, onSave }) {
                 required
             />
 
-            <label htmlFor="deadline">Deadline</label>
-            <input
-                className="form date-field"
-                type="date"
-                id="deadline"
-                value={deadline}
-                onChange={event => setDeadline(event.target.value)}
-                required />
-
+            {/* //FIXME: review the options */}
             <fieldset>
                 <legend>Type of Motivation</legend>
 
                 <label>
                     <input type="radio"
-                    value="routine"
-                    checked={motivation === "routine"}
-                    name="motivation"
-                    onChange={event => setMotivation(event.target.value)}/>Routine
+                        value="routine"
+                        checked={motivation === "routine"}
+                        name="motivation"
+                        onChange={event => setMotivation(event.target.value)}
+                        required />Routine/Hard To Start
                 </label>
 
                 <label>
                     <input type="radio"
-                    value="enjoyable"
-                    checked={motivation === "enjoyable"}
-                    name="enjoyable"
-                    onChange={event => setMotivation(event.target.value)}/>Enjoyable
+                        value="habit"
+                        checked={motivation === "habit"}
+                        name="motivation"
+                        onChange={event => setMotivation(event.target.value)}
+                        required />Form a habit
+                </label>
+
+                <label>
+                    <input type="radio"
+                        value="enjoyable"
+                        checked={motivation === "enjoyable"}
+                        name="motivation"
+                        onChange={event => setMotivation(event.target.value)} />Enjoyable
                 </label>
             </fieldset>
 
-            <fieldset>
-                <legend>Is this a solo or shared goal?</legend>
+            {motivation === "routine" && (
+                <>
+                    <label htmlFor="deadline">Deadline</label>
+                    <input
+                        className="form date-field"
+                        type="date"
+                        id="deadline"
+                        value={deadline}
+                        min={minDeadline}
+                        onChange={event => setDeadline(event.target.value)}
+                        required />
+                </>)
+            }
 
+            <fieldset>
+                <legend>Is this a solo or shared goal? (optional)</legend>
+
+                {/*temporary */}
                 <label>
                     <input type="radio"
-                    value="solo"
-                    checked={accountability === "solo"}
-                    name="accountability"
-                    onChange={event => setAcc(event.target.value)}/>Solo
+                        value="N/A"
+                        checked={accountability === "N/A"}
+                        name="accountability"
+                        onChange={event => setAcc(event.target.value)} />N/A
                 </label>
 
                 <label>
                     <input type="radio"
-                    value="shared"
-                    checked={accountability === "shared"}
-                    name="accountability"
-                    onChange={event => setAcc(event.target.value)}/>Shared
+                        value="solo"
+                        checked={accountability === "solo"}
+                        name="accountability"
+                        onChange={event => setAcc(event.target.value)} />Solo
+                </label>
+
+                <label>
+                    <input type="radio"
+                        value="shared"
+                        checked={accountability === "shared"}
+                        name="accountability"
+                        onChange={event => setAcc(event.target.value)} />Shared
                 </label>
             </fieldset>
 
